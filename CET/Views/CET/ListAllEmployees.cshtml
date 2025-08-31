@@ -1,0 +1,78 @@
+﻿@model IEnumerable<DataAccess.Models.Employee>
+
+@{
+    ViewData["Title"] = "ListAllEmployees";
+}
+
+<h1>ListAllEmployees</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Employee_ID)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Employee_Full_Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Employee_Address)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Employee_Phone)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Employee_Company)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Employee_Experience)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Employee_Career_Level)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Employee_Skill)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Employee_ID)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Employee_Full_Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Employee_Address)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Employee_Phone)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Employee_Company)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Employee_Experience)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Employee_Career_Level)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Employee_Skill)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "UpdateEmployee", new { id=item.Employee_ID }) |
+                    @Html.ActionLink("Details", "DetailEmployee", new { id = item.Employee_ID }) |
+                    @Html.ActionLink("Delete", "DeleteEmployee", new { id = item.Employee_ID })
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
